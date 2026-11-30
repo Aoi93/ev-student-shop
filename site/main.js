@@ -1,7 +1,5 @@
-// Nơi nhận form tư vấn.
-// GitHub Pages: dùng Formspree, ví dụ "https://formspree.io/f/xxxxxxxx" (tạo miễn phí tại formspree.io).
-// AWS (CloudFront + Lambda): dùng "/api/lead".
-const FORM_ENDPOINT = "https://formspree.io/f/REPLACE_ME";
+// Nơi nhận form tư vấn: Lambda Function URL (xem `terraform output lead_endpoint` trong infra/).
+const FORM_ENDPOINT = "https://eeoou3ycjo54gomwqjwc35e5cy0jldjx.lambda-url.ap-southeast-1.on.aws/";
 
 // Dữ liệu mẫu: thay bằng sản phẩm thật.
 const PRODUCTS = [
