@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Không tìm thấy trang – VoltGo</title>
+  <style>body{font-family:system-ui,sans-serif;text-align:center;padding:4rem 1rem;color:#0f172a}a{color:#059669;font-weight:600}</style>
+</head>
+<body>
+  <h1>Không tìm thấy trang</h1>
+  <p>Đường dẫn bạn mở không tồn tại.</p>
+  <p><a id="home" href="/">Về trang chủ</a></p>
+  <script>
+    // Trên github.io, trang chủ nằm trong thư mục dự án; trên domain riêng thì ở gốc.
+    var seg = location.pathname.split("/")[1];
+    if (location.hostname.endsWith("github.io") && seg) document.getElementById("home").href = "/" + seg + "/";
+  </script>
+</body>
+</html>
