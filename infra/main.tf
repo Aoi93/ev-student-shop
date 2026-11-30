@@ -24,9 +24,10 @@ variable "aws_profile" {
   default = "evshop"
 }
 
-variable "allowed_origin" {
-  type    = string
-  default = "https://aoi93.github.io"
+# Các origin được phép gọi Function URL (CORS). Thêm domain riêng vào đây khi có.
+variable "extra_origins" {
+  type    = list(string)
+  default = ["https://aoi93.github.io"]
 }
 
 # Tên tham số SSM đã tạo sẵn bằng tay (không để token trong state).
@@ -141,7 +142,7 @@ resource "aws_lambda_function_url" "lead" {
   authorization_type = "NONE"
 
   cors {
-    allow_origins = [var.allowed_origin]
+    allow_origins = var.extra_origins
     allow_methods = ["POST"]
     allow_headers = ["content-type"]
     max_age       = 3600
