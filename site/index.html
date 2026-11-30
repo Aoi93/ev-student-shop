@@ -13,6 +13,7 @@
     <nav>
       <a href="#san-pham">Sản phẩm</a>
       <a href="#uu-dai">Ưu đãi</a>
+      <a href="#dai-ly">Đại lý</a>
       <a href="#faq">Hỏi đáp</a>
       <a class="btn small" href="#tu-van">Nhận tư vấn</a>
     </nav>
@@ -38,6 +39,21 @@
         <div class="card"><h3>💳 Trả góp 0%</h3><p>Duyệt nhanh, chỉ cần CCCD, có thể có người bảo lãnh.</p></div>
         <div class="card"><h3>🔧 Bảo hành 2 năm</h3><p>Bảo dưỡng miễn phí lần đầu, pin bảo hành riêng.</p></div>
       </div>
+    </section>
+
+        <section id="dai-ly" class="section">
+      <h2>Tìm đại lý gần bạn</h2>
+      <p>Chọn tỉnh, thành phố để xem đại lý, xem thử và mua xe trực tiếp.</p>
+      <div class="dealer-filters">
+        <label>Tỉnh, thành phố
+          <select id="dealer-province"><option value="">Tất cả</option></select>
+        </label>
+        <label>Tìm theo tên hoặc địa chỉ
+          <input id="dealer-q" type="search" placeholder="Ví dụ: Cầu Giấy" autocomplete="off">
+        </label>
+      </div>
+      <p id="dealer-count" class="note" role="status" aria-live="polite"></p>
+      <div id="dealer-list" class="grid"></div>
     </section>
 
     <section id="tu-van" class="section">

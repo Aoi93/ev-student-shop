@@ -36,3 +36,7 @@ details{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:.75r
 summary{cursor:pointer;font-weight:600}
 footer{text-align:center;padding:2rem 1rem;background:var(--dark);color:#d1fae5;font-size:.9rem}
 @media(max-width:560px){.nav nav a:not(.btn){display:none}}
+.dealer-filters{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin:1rem 0}
+.dealer .meta{color:#475569;font-size:.95rem;margin:.25rem 0}
+.dealer .actions{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:.75rem}
+.dealer .actions a{color:var(--dark);font-weight:600}

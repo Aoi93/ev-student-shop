@@ -62,3 +62,65 @@ function show(text, cls) {
   msg.textContent = text;
   msg.className = cls;
 }
+
+// ---- Tìm đại lý ----
+const fold = (t) =>
+  String(t).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase();
+
+const provinceSel = document.getElementById("dealer-province");
+const dealerQ = document.getElementById("dealer-q");
+const dealerList = document.getElementById("dealer-list");
+const dealerCount = document.getElementById("dealer-count");
+let DEALERS = [];
+
+function renderDealers() {
+  const prov = provinceSel.value;
+  const q = fold(dealerQ.value.trim());
+  const rows = DEALERS.filter(
+    (d) => (!prov || d.province === prov) && (!q || fold(`${d.name} ${d.address}`).includes(q))
+  );
+  dealerList.replaceChildren();
+  dealerCount.textContent = rows.length
+    ? `Có ${rows.length} đại lý.`
+    : "Chưa có đại lý phù hợp. Vui lòng chọn khu vực khác hoặc đăng ký tư vấn bên dưới.";
+  for (const d of rows) {
+    const card = document.createElement("div");
+    card.className = "card dealer";
+    const h = document.createElement("h3");
+    h.textContent = d.name;
+    const addr = document.createElement("p");
+    addr.className = "meta";
+    addr.textContent = `📍 ${d.address}`;
+    const hours = document.createElement("p");
+    hours.className = "meta";
+    hours.textContent = `🕒 ${d.hours}`;
+    const actions = document.createElement("div");
+    actions.className = "actions";
+    const tel = document.createElement("a");
+    tel.href = `tel:${String(d.phone).replace(/[^\d+]/g, "")}`;
+    tel.textContent = `📞 ${d.phone}`;
+    const map = document.createElement("a");
+    map.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(d.address)}`;
+    map.target = "_blank";
+    map.rel = "noopener noreferrer";
+    map.textContent = "Chỉ đường";
+    actions.append(tel, map);
+    card.append(h, addr, hours, actions);
+    dealerList.appendChild(card);
+  }
+}
+
+fetch("dealers.json")
+  .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+  .then((data) => {
+    DEALERS = data;
+    const provinces = [...new Set(data.map((d) => d.province))].sort((a, b) => a.localeCompare(b, "vi"));
+    for (const p of provinces) provinceSel.add(new Option(p, p));
+    renderDealers();
+  })
+  .catch(() => {
+    dealerCount.textContent = "Không tải được danh sách đại lý. Vui lòng thử lại sau.";
+  });
+
+provinceSel.addEventListener("change", renderDealers);
+dealerQ.addEventListener("input", renderDealers);
