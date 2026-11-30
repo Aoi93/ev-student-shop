@@ -1,10 +1,10 @@
 [
-  { "name": "VoltGo Cầu Giấy (mẫu)", "province": "Hà Nội", "address": "Số 1 Đường mẫu, Cầu Giấy, Hà Nội", "phone": "0900000001", "hours": "8:00 - 20:00" },
-  { "name": "VoltGo Hà Đông (mẫu)", "province": "Hà Nội", "address": "Số 2 Đường mẫu, Hà Đông, Hà Nội", "phone": "0900000002", "hours": "8:00 - 20:00" },
-  { "name": "VoltGo Quận 1 (mẫu)", "province": "TP. Hồ Chí Minh", "address": "Số 3 Đường mẫu, Quận 1, TP. Hồ Chí Minh", "phone": "0900000003", "hours": "8:00 - 21:00" },
-  { "name": "VoltGo Thủ Đức (mẫu)", "province": "TP. Hồ Chí Minh", "address": "Số 4 Đường mẫu, Thủ Đức, TP. Hồ Chí Minh", "phone": "0900000004", "hours": "8:00 - 21:00" },
-  { "name": "VoltGo Hải Châu (mẫu)", "province": "Đà Nẵng", "address": "Số 5 Đường mẫu, Hải Châu, Đà Nẵng", "phone": "0900000005", "hours": "8:00 - 20:00" },
-  { "name": "VoltGo Ninh Kiều (mẫu)", "province": "Cần Thơ", "address": "Số 6 Đường mẫu, Ninh Kiều, Cần Thơ", "phone": "0900000006", "hours": "8:00 - 19:30" },
-  { "name": "VoltGo Hồng Bàng (mẫu)", "province": "Hải Phòng", "address": "Số 7 Đường mẫu, Hồng Bàng, Hải Phòng", "phone": "0900000007", "hours": "8:00 - 19:30" },
-  { "name": "VoltGo Huế (mẫu)", "province": "Huế", "address": "Số 8 Đường mẫu, Huế", "phone": "0900000008", "hours": "8:00 - 19:30" }
+  { "name": "TG Cầu Giấy (mẫu)", "province": "Hà Nội", "address": "Số 1 Đường mẫu, Cầu Giấy, Hà Nội", "phone": "0900000001", "hours": "8:00 - 20:00" },
+  { "name": "TG Hà Đông (mẫu)", "province": "Hà Nội", "address": "Số 2 Đường mẫu, Hà Đông, Hà Nội", "phone": "0900000002", "hours": "8:00 - 20:00" },
+  { "name": "TG Quận 1 (mẫu)", "province": "TP. Hồ Chí Minh", "address": "Số 3 Đường mẫu, Quận 1, TP. Hồ Chí Minh", "phone": "0900000003", "hours": "8:00 - 21:00" },
+  { "name": "TG Thủ Đức (mẫu)", "province": "TP. Hồ Chí Minh", "address": "Số 4 Đường mẫu, Thủ Đức, TP. Hồ Chí Minh", "phone": "0900000004", "hours": "8:00 - 21:00" },
+  { "name": "TG Hải Châu (mẫu)", "province": "Đà Nẵng", "address": "Số 5 Đường mẫu, Hải Châu, Đà Nẵng", "phone": "0900000005", "hours": "8:00 - 20:00" },
+  { "name": "TG Ninh Kiều (mẫu)", "province": "Cần Thơ", "address": "Số 6 Đường mẫu, Ninh Kiều, Cần Thơ", "phone": "0900000006", "hours": "8:00 - 19:30" },
+  { "name": "TG Hồng Bàng (mẫu)", "province": "Hải Phòng", "address": "Số 7 Đường mẫu, Hồng Bàng, Hải Phòng", "phone": "0900000007", "hours": "8:00 - 19:30" },
+  { "name": "TG Huế (mẫu)", "province": "Huế", "address": "Số 8 Đường mẫu, Huế", "phone": "0900000008", "hours": "8:00 - 19:30" }
 ]
