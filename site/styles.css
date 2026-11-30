@@ -20,7 +20,6 @@ a{color:inherit}
 h2{margin-top:0;font-size:1.75rem;color:var(--dark)}
 .grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
 .card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:1.25rem}
-.card .emoji{font-size:3rem}
 .card h3{margin:.25rem 0}
 .card ul{padding-left:1.1rem;margin:.5rem 0;color:#475569;font-size:.95rem}
 .price{font-weight:700;color:var(--dark);font-size:1.1rem}
@@ -41,3 +40,8 @@ footer{text-align:center;padding:2rem 1rem;background:var(--dark);color:#d1fae5;
 .dealer .meta{color:#475569;font-size:.95rem;margin:.25rem 0}
 .dealer .actions{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:.75rem}
 .dealer .actions a{color:var(--dark);font-weight:600}
+.product{display:flex;flex-direction:column;align-items:flex-start}
+.product .thumb{box-sizing:border-box;width:100%;height:220px;padding:.5rem;margin-bottom:.5rem;border-radius:12px;background:linear-gradient(180deg,#f0fdf4,#dcfce7)}
+.product .thumb img{display:block;width:100%;height:100%;object-fit:contain}
+.product .price{margin:.1rem 0 .5rem}
+.product .btn{margin-top:auto}

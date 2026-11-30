@@ -1,11 +1,13 @@
 // Nơi nhận form tư vấn: Lambda Function URL (xem `terraform output lead_endpoint` trong infra/).
 const FORM_ENDPOINT = "https://eeoou3ycjo54gomwqjwc35e5cy0jldjx.lambda-url.ap-southeast-1.on.aws/";
 
-// Dữ liệu mẫu: thay bằng sản phẩm thật.
+// Danh sách xe. Giá và thông số chưa có nên để "Liên hệ"; thêm trường `specs: [...]` khi có dữ liệu thật.
 const PRODUCTS = [
-  { id: "volt-e1", emoji: "🚲", name: "Volt E1 (xe đạp điện)", price: "9.900.000₫", specs: ["Tốc độ 25 km/h", "Đi 60 km/lần sạc", "Không cần bằng lái"] },
-  { id: "volt-s2", emoji: "🛵", name: "Volt S2 (xe máy điện 50cc)", price: "17.900.000₫", specs: ["Tốc độ 45 km/h", "Đi 80 km/lần sạc", "Pin tháo rời"] },
-  { id: "volt-x3", emoji: "🛴", name: "Volt X3 (scooter gập gọn)", price: "7.500.000₫", specs: ["Tốc độ 25 km/h", "Đi 40 km/lần sạc", "Gập gọn, nặng 14 kg"] },
+  { id: "ga-trang-hong", name: "Xe ga điện trắng hồng", img: "images/products/xe-1.webp", w: 756, h: 800 },
+  { id: "ga-xam-do", name: "Xe ga điện xám đỏ", img: "images/products/xe-2.webp", w: 800, h: 554 },
+  { id: "ga-trang", name: "Xe ga điện trắng", img: "images/products/xe-3.webp", w: 427, h: 424 },
+  { id: "ga-xam-mo", name: "Xe ga điện xám mờ", img: "images/products/xe-4.webp", w: 674, h: 800 },
+  { id: "the-thao-den-do", name: "Xe điện thể thao đen đỏ", img: "images/products/xe-5.webp", w: 800, h: 578 },
 ];
 
 const list = document.getElementById("products");
@@ -13,16 +15,45 @@ const select = document.getElementById("product-select");
 
 for (const p of PRODUCTS) {
   const card = document.createElement("div");
-  card.className = "card";
-  card.innerHTML = `<div class="emoji">${p.emoji}</div><h3></h3><div class="price">${p.price}</div><ul>${p.specs.map(() => "<li></li>").join("")}</ul>`;
-  card.querySelector("h3").textContent = p.name;
-  card.querySelectorAll("li").forEach((li, i) => (li.textContent = p.specs[i]));
+  card.className = "card product";
+
+  const thumb = document.createElement("div");
+  thumb.className = "thumb";
+  const img = document.createElement("img");
+  img.src = p.img;
+  img.alt = p.name;
+  img.width = p.w;
+  img.height = p.h;
+  img.loading = "lazy";
+  img.decoding = "async";
+  thumb.appendChild(img);
+
+  const h = document.createElement("h3");
+  h.textContent = p.name;
+  const price = document.createElement("div");
+  price.className = "price";
+  price.textContent = p.price || "Liên hệ báo giá";
+
+  const cta = document.createElement("a");
+  cta.className = "btn small";
+  cta.href = "#tu-van";
+  cta.textContent = "Nhận tư vấn mẫu này";
+  cta.addEventListener("click", () => (select.value = p.id));
+
+  card.append(thumb, h, price);
+  if (p.specs && p.specs.length) {
+    const ul = document.createElement("ul");
+    for (const t of p.specs) {
+      const li = document.createElement("li");
+      li.textContent = t;
+      ul.appendChild(li);
+    }
+    card.appendChild(ul);
+  }
+  card.appendChild(cta);
   list.appendChild(card);
 
-  const opt = document.createElement("option");
-  opt.value = p.id;
-  opt.textContent = p.name;
-  select.appendChild(opt);
+  select.add(new Option(p.name, p.id));
 }
 select.add(new Option("Chưa chọn, cần tư vấn", "chua-chon"), 0);
 select.value = "chua-chon";
